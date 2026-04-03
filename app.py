@@ -6,20 +6,119 @@ import os
 # ------------------ PAGE CONFIG ------------------
 st.set_page_config(page_title="GITAM Well-being Platform", layout="wide")
 
-# ------------------ UI STYLING ------------------
+# ------------------ PREMIUM UI STYLING ------------------
 st.markdown("""
 <style>
+
+/* GLOBAL FONT */
+html, body, [class*="css"]  {
+    font-size: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    color: black;
+}
+
+/* BACKGROUND */
+body {
+    background-color: white;
+}
+
+/* MAIN CONTAINER */
 .block-container {
-    padding-top: 2rem;
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding: 2rem 4rem;
 }
+
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background-color: #0F766E;
+    color: white;
+}
+
+/* SIDEBAR TEXT */
+section[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+/* SIDEBAR BUTTONS */
+.stSidebar button {
+    background-color: transparent;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.stSidebar button:hover {
+    background-color: #115E59;
+    transform: translateX(5px);
+}
+
+/* HEADINGS */
+h1 {
+    font-size: 30px !important;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+h2 {
+    font-size: 24px !important;
+    color: #0F172A;
+}
+
+h3 {
+    font-size: 18px !important;
+    color: #1E293B;
+}
+
+/* TEXT */
+p {
+    font-size: 15px;
+    color: #334155;   /* brighter text */
+}
+
+/* CARDS */
 .card {
-    padding: 20px;
-    border-radius: 12px;
-    background-color: #1E293B;
-    margin-bottom: 15px;
+    padding: 22px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    margin-bottom: 18px;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* BUTTON */
+.stButton>button {
+    border-radius: 8px;
+    background-color: #0F766E;
+    color: white;
+    font-size: 15px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+.stButton>button:hover {
+    background-color: #0D9488;
+    transform: scale(1.03);
+}
+
+/* INPUT */
+input {
+    border-radius: 6px !important;
+    font-size: 14px !important;
+}
+
+/* DIVIDER */
+hr {
+    border: 1px solid #E2E8F0;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -107,7 +206,7 @@ else:
     user = st.session_state.user
 
     # ---------- SIDEBAR ----------
-    st.sidebar.markdown(f"""
+    st.sidebar.markdown("""
     <h2 style='text-align:center;'>GITAM</h2>
     <p style='text-align:center;'>Well-being Platform</p>
     <hr>
@@ -115,43 +214,55 @@ else:
 
     st.sidebar.write(f"Welcome, **{user['name']}**")
 
-    menu = st.sidebar.radio("Navigation", [
-        "Dashboard",
-        "Mood Tracker",
-        "AI Support",
-        "Study Planner",
-        "Faculty Wellness",
-        "Analytics"
-    ])
+    if "menu" not in st.session_state:
+        st.session_state.menu = "Dashboard"
+
+    if st.sidebar.button("Dashboard", use_container_width=True):
+        st.session_state.menu = "Dashboard"
+
+    if st.sidebar.button("Mood Tracker", use_container_width=True):
+        st.session_state.menu = "Mood Tracker"
+
+    if st.sidebar.button("AI Support", use_container_width=True):
+        st.session_state.menu = "AI Support"
+
+    if st.sidebar.button("Study Planner", use_container_width=True):
+        st.session_state.menu = "Study Planner"
+
+    if st.sidebar.button("Faculty Wellness", use_container_width=True):
+        st.session_state.menu = "Faculty Wellness"
+
+    if st.sidebar.button("Analytics", use_container_width=True):
+        st.session_state.menu = "Analytics"
+
+    menu = st.session_state.menu
 
     # ---------- DASHBOARD ----------
     if menu == "Dashboard":
 
         st.markdown(f"""
         <h1>Welcome, {user['name']}</h1>
-        <p style='color:gray;'>This platform helps you manage stress, track mental health, and improve productivity.</p>
+        <p>Manage your mental health, reduce stress, and improve productivity.</p>
         """, unsafe_allow_html=True)
 
         st.markdown("---")
 
-        st.markdown("### What this platform offers")
-
         col1, col2 = st.columns(2)
 
         with col1:
-            st.markdown("<div class='card'><b>Mood Tracking</b><br>Track emotional health daily</div>", unsafe_allow_html=True)
-            st.markdown("<div class='card'><b>AI Support</b><br>Instant emotional guidance</div>", unsafe_allow_html=True)
+            st.markdown("<div class='card'><h3>Mood Tracking</h3><p>Track emotions daily</p></div>", unsafe_allow_html=True)
+            st.markdown("<div class='card'><h3>AI Support</h3><p>Instant guidance</p></div>", unsafe_allow_html=True)
 
         with col2:
-            st.markdown("<div class='card'><b>Study Planning</b><br>Reduce academic stress</div>", unsafe_allow_html=True)
-            st.markdown("<div class='card'><b>Faculty Wellness</b><br>Balance workload effectively</div>", unsafe_allow_html=True)
+            st.markdown("<div class='card'><h3>Study Planner</h3><p>Plan efficiently</p></div>", unsafe_allow_html=True)
+            st.markdown("<div class='card'><h3>Faculty Wellness</h3><p>Balance workload</p></div>", unsafe_allow_html=True)
 
-    # ---------- MOOD TRACKER ----------
+    # ---------- MOOD ----------
     elif menu == "Mood Tracker":
 
         st.title("Mood Tracker")
 
-        mood = st.selectbox("How are you feeling today?", [
+        mood = st.selectbox("How are you feeling?", [
             "Very Happy", "Happy", "Neutral",
             "Stressed", "Anxious", "Sad", "Very Sad"
         ])
@@ -160,48 +271,50 @@ else:
 
             messages = {
                 "Very Happy": "Keep spreading positivity.",
-                "Happy": "Stay consistent with your good habits.",
-                "Neutral": "Try doing something you enjoy today.",
-                "Stressed": "Take a short break and breathe deeply.",
-                "Anxious": "Focus on slow breathing and grounding.",
-                "Sad": "Talk to someone you trust.",
-                "Very Sad": "Consider seeking professional support."
+                "Happy": "Maintain your good habits.",
+                "Neutral": "Try something enjoyable today.",
+                "Stressed": "Take a short break and relax.",
+                "Anxious": "Focus on slow breathing.",
+                "Sad": "Reach out to someone.",
+                "Very Sad": "Consider professional support."
             }
 
             st.success(messages[mood])
+            st.balloons()
 
     # ---------- AI SUPPORT ----------
     elif menu == "AI Support":
 
         st.title("AI Support")
 
-        text = st.text_area("Talk about your situation")
+        text = st.text_area("Describe your situation")
 
         if st.button("Get Help"):
 
             if "stress" in text.lower():
-                st.info("Break tasks into smaller steps.")
+                st.info("Break work into smaller steps.")
             elif "sad" in text.lower():
-                st.info("Reach out to someone close.")
+                st.info("Talk to someone you trust.")
             else:
-                st.info("Focus on positive small actions.")
+                st.info("Stay consistent and positive.")
 
-    # ---------- STUDY PLANNER ----------
+    # ---------- STUDY ----------
     elif menu == "Study Planner":
 
         st.title("Study Planner")
 
         subject = st.text_input("Subject")
-        hours = st.slider("Total hours", 1, 50)
-        days = st.slider("Days left", 1, 10)
+        hours = st.slider("Total Hours", 1, 50)
+        days = st.slider("Days Left", 1, 10)
 
         if st.button("Generate Plan"):
 
-            daily = round(hours/days, 2)
+            daily = round(hours / days, 2)
 
             st.write(f"Study {subject} for {daily} hrs/day")
 
-            st.markdown("### Suggested Schedule")
+            st.markdown("### Suggested Plan")
+
             for i in range(days):
                 st.write(f"Day {i+1}: 25 min study + 5 min break cycles")
 
@@ -210,8 +323,8 @@ else:
 
         st.title("Faculty Wellness")
 
-        workload = st.slider("Workload hours", 20, 80)
-        stress = st.selectbox("Stress level", ["Low","Moderate","High"])
+        workload = st.slider("Workload Hours", 20, 80)
+        stress = st.selectbox("Stress Level", ["Low","Moderate","High"])
 
         if stress == "High" or workload > 60:
             st.warning("Reduce workload and take breaks")
@@ -223,7 +336,7 @@ else:
 
         st.title("Analytics")
 
-        st.info("Analytics will be available as data grows")
+        st.info("Analytics will improve as data grows")
 
     # ---------- LOGOUT ----------
     if st.sidebar.button("Logout"):
